@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 35 40% 96%;
+    --foreground: 25 35% 18%;
+
+    --card: 35 50% 98%;
+    --card-foreground: 25 35% 18%;
+
+    --popover: 35 50% 98%;
+    --popover-foreground: 25 35% 18%;
+
+    --primary: 25 40% 42%;
+    --primary-foreground: 35 50% 96%;
+
+    --secondary: 350 45% 90%;
+    --secondary-foreground: 350 35% 30%;
+
+    --muted: 35 30% 91%;
+    --muted-foreground: 25 18% 48%;
+
+    --accent: 350 55% 78%;
+    --accent-foreground: 25 35% 18%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 25% 85%;
+    --input: 35 25% 85%;
+    --ring: 350 55% 78%;
+
+    --radius: 1rem;
+
+    --teddy-brown: 25 45% 35%;
+    --teddy-light: 35 55% 85%;
+    --blush: 350 60% 85%;
+    --cream: 40 50% 95%;
+    --warm-white: 40 60% 99%;
+    --heart-pink: 340 65% 70%;
+
+    --font-body: 'Quicksand', sans-serif;
+    --font-handwritten: 'Dancing Script', cursive;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  .font-handwritten {
+    font-family: var(--font-handwritten);
+  }
+
+  .teddy-card {
+    @apply rounded-2xl p-6 transition-all duration-500 cursor-pointer;
+    background: hsl(var(--card));
+    box-shadow: 0 4px 20px hsl(var(--teddy-brown) / 0.08);
+  }
+
+  .teddy-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px hsl(var(--blush) / 0.2);
+  }
+
+  .teddy-card.selected {
+    box-shadow: 0 8px 30px hsl(var(--blush) / 0.3);
+    border: 2px solid hsl(var(--accent));
+  }
+
+  .glow-button {
+    @apply px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--blush)));
+    color: hsl(var(--warm-white));
+    box-shadow: 0 4px 15px hsl(var(--accent) / 0.3);
+  }
+
+  .glow-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px hsl(var(--accent) / 0.4);
+  }
+
+  .glow-button:active {
+    transform: translateY(0);
+  }
+
+  .cozy-container {
+    @apply min-h-screen flex flex-col items-center justify-center px-6 py-12;
+    background: linear-gradient(
+      180deg,
+      hsl(var(--background)) 0%,
+      hsl(var(--cream)) 50%,
+      hsl(var(--background)) 100%
+    );
+  }
+
+  .handwritten-text {
+    font-family: var(--font-handwritten);
+    color: hsl(var(--primary));
+    line-height: 2;
+  }
+
+  .soft-shadow {
+    box-shadow: 0 4px 20px hsl(var(--teddy-brown) / 0.08);
+  }
+
+  .heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  .hug-glow {
+    animation: hugGlow 2s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(3deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-10px) rotate(-2deg);
+  }
+  66% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.15);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.1);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+@keyframes hugGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--blush) / 0.3),
+                0 0 40px hsl(var(--accent) / 0.1);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--blush) / 0.5),
+                0 0 80px hsl(var(--accent) / 0.2);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(10px, -10px) rotate(5deg);
+  }
+  50% {
+    transform: translate(-5px, -20px) rotate(-3deg);
+  }
+  75% {
+    transform: translate(-10px, -5px) rotate(3deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
